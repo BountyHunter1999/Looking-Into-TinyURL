@@ -67,6 +67,43 @@ sudo yum install tinyproxy
 git clone https://github.com/tinyproxy/tinyproxy.git
 ```
 
+## Configuration
+
+1. `make install` to install Tinyproxy.
+2. Edit `/etc/tinyproxy/tinyproxy.conf` to customize settings.
+
+   ```conf
+   Port 8888
+   Listen 0.0.0.0
+   Timeout 1200
+
+   #Allow 0.0.0.0
+
+   # Explicitly allow HTTPS ports
+   #ConnectPort 443
+   #ConnectPort 80
+   ```
+
+3. Create a service config file:
+
+   ```conf
+    [Unit]
+    Description=Tinyproxy lightweight HTTP proxy
+    After=network.target
+
+    [Service]
+    Type=simple
+    ExecStart=/usr/sbin/tinyproxy -d -c /etc/tinyproxy/tinyproxy.conf
+    Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
+   ```
+
+4. `sudo systemctl daemon-reload`: Reload systemd manager configuration.
+5. `sudo systemctl start tinyproxy`: Start Tinyproxy service.
+6. `sudo systemctl enable tinyproxy`: Enable Tinyproxy to start on boot.
+
 ## Resources
 
 - [Official Documentation](https://tinyproxy.github.io/)
